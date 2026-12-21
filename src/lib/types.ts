@@ -172,6 +172,11 @@ export interface HorizontalCalendarProps {
   gap?: number;
   size?: CalendarSize;
   theme?: CalendarTheme;
+  /**
+   * Color scheme. Default: inherit (dark when an ancestor has the `dark` class).
+   * `dark` forces dark, `light` forces light, `auto` follows the OS setting.
+   */
+  colorScheme?: 'light' | 'dark' | 'auto';
   /** Accent color (any CSS color). Also settable via the `--hc-accent` CSS variable. */
   accentColor?: string;
   /** Text color on the accent (selected day). Also `--hc-accent-foreground`. */

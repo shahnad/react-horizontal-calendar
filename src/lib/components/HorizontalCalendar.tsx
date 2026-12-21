@@ -82,6 +82,7 @@ export const HorizontalCalendar = forwardRef<HorizontalCalendarHandle, Horizonta
       gap = 6,
       size = 'md',
       theme = 'default',
+      colorScheme,
       accentColor,
       accentForeground,
       showHeader = true,
@@ -689,7 +690,18 @@ export const HorizontalCalendar = forwardRef<HorizontalCalendarHandle, Horizonta
       : '';
 
     return (
-      <div className={cn(classes.root, sizing.fontClass, className)} style={rootStyle} data-theme={theme}>
+      <div
+        className={cn(
+          classes.root,
+          sizing.fontClass,
+          colorScheme === 'dark' && 'dark',
+          colorScheme === 'light' && 'light',
+          className,
+        )}
+        style={rootStyle}
+        data-theme={theme}
+        data-hc-scheme={colorScheme}
+      >
         {showHeader &&
           (renderHeader ? (
             renderHeader({ monthLabel, visibleRange, scrollPrev, scrollNext, goToToday, canScrollPrev, canScrollNext })

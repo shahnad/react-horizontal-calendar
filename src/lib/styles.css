@@ -9,15 +9,17 @@
 @source './';
 
 /*
- * Dark mode: follows the OS (`prefers-color-scheme`) unless an ancestor has
- * `.light`, and can be forced with a `.dark` ancestor (class-based dark mode).
+ * Dark mode is opt-in so the calendar never turns dark on a light page:
+ *   - a `.dark` class on any ancestor (class-based dark mode), or
+ *   - `colorScheme="dark"` (always) / `colorScheme="auto"` (follow the OS).
+ * A `.light` class (or `colorScheme="light"`) opts back out inside a dark page.
  */
 @custom-variant dark {
-  &:where(.dark, .dark *) {
+  &:where(.dark, .dark *):not(:where(.light, .light *)) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    &:where(:not(.light, .light *)) {
+    &:where([data-hc-scheme="auto"], [data-hc-scheme="auto"] *) {
       @slot;
     }
   }

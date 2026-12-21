@@ -18,6 +18,15 @@ A horizontal date strip for React that scrolls infinitely and only renders the v
 - ♿ Keyboard navigation and ARIA listbox semantics
 - 🧩 Controlled or uncontrolled, imperative `ref` API, TypeScript types, no date library needed, SSR-safe
 
+## Live demo
+
+| | |
+| --- | --- |
+| 🎮 **Full playground** (all themes and options) | [shahnad.github.io/react-horizontal-calendar](https://shahnad.github.io/react-horizontal-calendar/) |
+| ⚡ **StackBlitz** (edit in the browser) | [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/shahnad/react-horizontal-calendar/tree/main/examples/basic?file=src%2FApp.jsx) |
+| 📦 **CodeSandbox** | [![Edit in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/shahnad/react-horizontal-calendar/tree/main/examples/basic?file=/src/App.jsx) |
+| 🧪 **No-build / JSFiddle / CodePen** | [Live page](https://shahnad.github.io/react-horizontal-calendar/cdn/) · [source](./examples/cdn/index.html): paste it into the HTML panel of [JSFiddle](https://jsfiddle.net/) or [CodePen](https://codepen.io/pen/) |
+
 ## Install
 
 ```bash
@@ -137,6 +146,7 @@ When you use `loadMarks` together with `editable`, edits update the cache right 
 | `dayWidth` | `number` | by size | Fixed cell width (px) |
 | `visibleDays` | `number` | – | Fit exactly N days (responsive) |
 | `gap` | `number` | `6` | Gap between cells (px) |
+| `colorScheme` | `'light' \| 'dark' \| 'auto'` | inherit | Force a scheme, or `auto` to follow the OS |
 | `accentColor` / `accentForeground` | `string` | indigo / white | Or CSS vars `--hc-accent` / `--hc-accent-foreground` |
 | `showHeader` / `showArrows` / `showTodayButton` | `boolean` | `true` | |
 | `showMonthOnFirstDay` / `showMonthInEveryDay` | `boolean` | `true` / `false` | |
@@ -201,7 +211,13 @@ Available keys: `root, header, monthLabel, headerActions, todayButton, body, arr
 
 ### Dark mode
 
-Dark mode follows the OS setting. A `.dark` class on any ancestor forces it, and a `.light` class turns it off. This applies when you use `style.css`; in option B, your own Tailwind `dark` variant applies.
+Dark mode is **opt-in**, so the calendar never turns dark on a light page:
+
+- Add a `dark` class to any ancestor (for example `<html class="dark">`, as most Tailwind apps do), or
+- set `colorScheme="dark"` to force it, or `colorScheme="auto"` to follow the OS setting.
+- `colorScheme="light"` (or a `.light` class) keeps a calendar light inside a dark page.
+
+With option B (your own Tailwind build), your Tailwind `dark` variant applies.
 
 ## Imperative API
 
@@ -238,6 +254,7 @@ These date helpers are exported (no date library needed): `toDateKey`, `parseDat
 ```bash
 npm install
 npm run dev        # playground at http://localhost:5173
+npm run build:demo # static playground in demo-dist/ (deployed to GitHub Pages on push to main)
 npm test           # vitest
 npm run build      # dist/: ESM + CJS + .d.ts + style.css
 ```
