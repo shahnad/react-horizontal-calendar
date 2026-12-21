@@ -1,6 +1,6 @@
 {
   "name": "react-horizontal-calendar",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Horizontal calendar / date strip for React with infinite scroll, virtualized days, marked dates & events, async loading, built-in note editor and Tailwind CSS theming. TypeScript, zero date-library dependencies.",
   "author": {
     "name": "Shahnad",
