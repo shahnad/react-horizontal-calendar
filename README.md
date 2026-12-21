@@ -5,6 +5,8 @@
 [![bundle size](https://img.shields.io/bundlephobia/minzip/react-horizontal-calendar)](https://bundlephobia.com/package/react-horizontal-calendar)
 [![license](https://img.shields.io/npm/l/react-horizontal-calendar.svg)](./LICENSE)
 
+**[🎮 Live demo](https://shahnad.github.io/react-horizontal-calendar/)** · [⚡ StackBlitz](https://stackblitz.com/github/shahnad/react-horizontal-calendar/tree/main/examples/basic?file=src%2FApp.jsx) · [📦 CodeSandbox](https://codesandbox.io/s/github/shahnad/react-horizontal-calendar/tree/main/examples/basic?file=/src/App.jsx) · [🧪 No-build / JSFiddle](https://shahnad.github.io/react-horizontal-calendar/cdn/)
+
 A horizontal date strip for React that scrolls infinitely and only renders the visible days. Styled with **Tailwind CSS**.
 
 - 📅 Real dates and weekdays; scroll left into the past and right into the future (virtualized, so only visible days are rendered)
@@ -25,7 +27,7 @@ A horizontal date strip for React that scrolls infinitely and only renders the v
 | 🎮 **Full playground** (all themes and options) | [shahnad.github.io/react-horizontal-calendar](https://shahnad.github.io/react-horizontal-calendar/) |
 | ⚡ **StackBlitz** (edit in the browser) | [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/shahnad/react-horizontal-calendar/tree/main/examples/basic?file=src%2FApp.jsx) |
 | 📦 **CodeSandbox** | [![Edit in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/shahnad/react-horizontal-calendar/tree/main/examples/basic?file=/src/App.jsx) |
-| 🧪 **No-build / JSFiddle / CodePen** | [Live page](https://shahnad.github.io/react-horizontal-calendar/cdn/) · [source](./examples/cdn/index.html): paste it into the HTML panel of [JSFiddle](https://jsfiddle.net/) or [CodePen](https://codepen.io/pen/) |
+| 🧪 **No-build / JSFiddle / CodePen** | [Live page](https://shahnad.github.io/react-horizontal-calendar/cdn/) · [source](https://github.com/shahnad/react-horizontal-calendar/blob/main/examples/cdn/index.html): paste it into the HTML panel of [JSFiddle](https://jsfiddle.net/) or [CodePen](https://codepen.io/pen/) |
 
 ## Install
 
