@@ -99,7 +99,7 @@ export function MarkEditor({ date, marks, colors, locale, onAdd, onUpdate, onDel
             >
               <span
                 className="mt-1.5 block size-2 shrink-0 rounded-full"
-                style={{ background: mark.color ?? 'var(--hc-a)' }}
+                style={{ background: mark.color ?? 'var(--hc-a-text)' }}
               />
               <div className="min-w-0 flex-1">
                 <p className="m-0 truncate text-sm font-medium">{mark.title}</p>

@@ -699,6 +699,7 @@ export const HorizontalCalendar = forwardRef<HorizontalCalendarHandle, Horizonta
           className,
         )}
         style={rootStyle}
+        data-hc-root=""
         data-theme={theme}
         data-hc-scheme={colorScheme}
       >
@@ -822,7 +823,7 @@ export const HorizontalCalendar = forwardRef<HorizontalCalendarHandle, Horizonta
                     <li key={m.id} className="flex items-start gap-2">
                       <span
                         className="mt-1 block size-2 shrink-0 rounded-full"
-                        style={{ background: m.color ?? 'var(--hc-a)' }}
+                        style={{ background: m.color ?? 'var(--hc-a-text)' }}
                       />
                       <span className="min-w-0">
                         <span className="block font-semibold">{m.title}</span>

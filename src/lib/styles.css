@@ -3,8 +3,26 @@
  * Contains only the utilities this library uses. There is no preflight/reset,
  * so it won't restyle the rest of your app.
  */
-@layer theme, utilities;
+@layer theme, base, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
+
+/*
+ * Minimal reset scoped to the calendar, so it renders the same in apps
+ * that don't load Tailwind preflight. Utilities (a later layer) still win.
+ */
+@layer base {
+  [data-hc-root],
+  [data-hc-root] *,
+  [data-hc-root] ::before,
+  [data-hc-root] ::after {
+    box-sizing: border-box;
+  }
+  [data-hc-root] :where(button, input, textarea, select) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+}
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @source './';
 

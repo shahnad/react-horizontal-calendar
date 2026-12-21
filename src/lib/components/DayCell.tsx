@@ -44,7 +44,7 @@ function Marks({
 
   if (display === 'badge') {
     return (
-      <span className={classes.markBadge} style={{ background: marks[0].color ?? 'var(--hc-a)' }} aria-hidden>
+      <span className={classes.markBadge} style={{ background: marks[0].color ?? 'var(--hc-a-text)' }} aria-hidden>
         {marks.length}
       </span>
     );
@@ -57,7 +57,7 @@ function Marks({
     return (
       <span className={cn(classes.marks, 'w-3/5 gap-0.5')} aria-hidden>
         {shown.map((m) => (
-          <span key={m.id} className={classes.markBar} style={{ background: m.color ?? 'var(--hc-a)' }} />
+          <span key={m.id} className={classes.markBar} style={{ background: m.color ?? 'var(--hc-a-text)' }} />
         ))}
       </span>
     );
@@ -69,7 +69,7 @@ function Marks({
         <span
           key={m.id}
           className={cn(classes.markDot, isSelected && 'ring-1 ring-(--hc-a-fg)')}
-          style={{ background: m.color ?? 'var(--hc-a)' }}
+          style={{ background: m.color ?? 'var(--hc-a-text)' }}
         />
       ))}
       {overflow > 0 && <span className="text-[9px] leading-none font-bold opacity-80">+{overflow}</span>}

@@ -5,6 +5,7 @@ import type { CalendarClassNames, CalendarSize, CalendarTheme } from './types';
  *   --hc-a       accent           (prop `accentColor` or your `--hc-accent`)
  *   --hc-a-fg    text on accent   (prop `accentForeground` or your `--hc-accent-foreground`)
  *   --hc-a-soft  14% tint of the accent
+ *   --hc-a-text  accent used as text on the page background (lighter in dark mode for contrast)
  *
  * NOTE: class strings must stay complete literals so Tailwind can detect them.
  */
@@ -17,7 +18,8 @@ export interface ThemeClasses extends CalendarClassNames {
 }
 
 const base: ThemeClasses = {
-  root: 'relative flex w-full flex-col gap-2 font-sans text-zinc-800 dark:text-zinc-100',
+  root:
+    'relative flex w-full min-w-0 flex-col gap-2 font-sans text-zinc-800 [--hc-a-text:var(--hc-a)] dark:text-zinc-100 dark:[--hc-a-text:color-mix(in_oklab,var(--hc-a)_55%,white)]',
   header: 'flex items-center justify-between gap-2 px-1',
   monthLabel: 'm-0 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50',
   headerActions: 'flex items-center gap-1',
@@ -29,11 +31,11 @@ const base: ThemeClasses = {
   arrowPrev: '',
   arrowNext: '',
   viewport:
-    'relative min-w-0 flex-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+    'relative min-w-0 flex-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl outline-none [contain:inline-size] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
   day: 'absolute top-0 h-full cursor-pointer outline-none',
   dayInner:
     'relative flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-xl select-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-800/70',
-  dayToday: 'bg-(--hc-a-soft) text-(--hc-a) hover:bg-(--hc-a-soft)',
+  dayToday: 'bg-(--hc-a-soft) text-(--hc-a-text) hover:bg-(--hc-a-soft)',
   daySelected:
     'bg-(--hc-a) text-(--hc-a-fg) shadow-md hover:bg-(--hc-a) dark:hover:bg-(--hc-a)',
   dayDisabled: 'cursor-not-allowed opacity-35 hover:bg-transparent dark:hover:bg-transparent',
@@ -64,27 +66,27 @@ const themes: Record<CalendarTheme, Partial<ThemeClasses>> = {
   minimal: {
     dayInner:
       'relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-lg select-none transition-colors duration-150 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50',
-    dayToday: 'text-(--hc-a)',
+    dayToday: 'text-(--hc-a-text)',
     daySelected: 'hover:bg-transparent dark:hover:bg-transparent',
     dayNumber:
       'flex size-[1.9em] items-center justify-center rounded-full text-[1.15em] leading-none font-semibold tabular-nums transition-colors',
     dayNumberSelected: 'bg-(--hc-a) text-(--hc-a-fg) shadow',
     dayNumberToday: 'ring-1 ring-(--hc-a)',
-    weekdaySelected: 'text-(--hc-a) opacity-100',
+    weekdaySelected: 'text-(--hc-a-text) opacity-100',
   },
   pill: {
     dayInner:
       'relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-full border border-zinc-200 bg-white select-none transition-[background-color,color,border-color,box-shadow] duration-150 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800',
-    dayToday: 'border-(--hc-a) text-(--hc-a) hover:border-(--hc-a)',
+    dayToday: 'border-(--hc-a) text-(--hc-a-text) hover:border-(--hc-a)',
     daySelected:
       'border-(--hc-a) bg-(--hc-a) text-(--hc-a-fg) shadow-lg hover:border-(--hc-a) hover:bg-(--hc-a) dark:border-(--hc-a) dark:bg-(--hc-a) dark:hover:bg-(--hc-a)',
   },
   card: {
     dayInner:
       'relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-2xl border border-zinc-200 bg-white shadow-sm select-none transition-[background-color,color,border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900',
-    dayToday: 'border-(--hc-a) text-(--hc-a)',
+    dayToday: 'border-(--hc-a) text-(--hc-a-text)',
     daySelected:
-      'border-(--hc-a) bg-(--hc-a-soft) text-(--hc-a) shadow-md ring-1 ring-(--hc-a) dark:border-(--hc-a) dark:bg-(--hc-a-soft)',
+      'border-(--hc-a) bg-(--hc-a-soft) text-(--hc-a-text) shadow-md ring-1 ring-(--hc-a) dark:border-(--hc-a) dark:bg-(--hc-a-soft)',
     dayWeekend: 'bg-zinc-50 dark:bg-zinc-900/60',
   },
 };
