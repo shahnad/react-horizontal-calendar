@@ -1,5 +1,10 @@
 # react-horizontal-calendar
 
+[![npm version](https://img.shields.io/npm/v/react-horizontal-calendar.svg)](https://www.npmjs.com/package/react-horizontal-calendar)
+[![npm downloads](https://img.shields.io/npm/dm/react-horizontal-calendar.svg)](https://www.npmjs.com/package/react-horizontal-calendar)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/react-horizontal-calendar)](https://bundlephobia.com/package/react-horizontal-calendar)
+[![license](https://img.shields.io/npm/l/react-horizontal-calendar.svg)](./LICENSE)
+
 A horizontal date strip for React that scrolls infinitely and only renders the visible days. Styled with **Tailwind CSS**.
 
 - 📅 Real dates and weekdays; scroll left into the past and right into the future (virtualized, so only visible days are rendered)
@@ -239,6 +244,15 @@ npm run build      # dist/: ESM + CJS + .d.ts + style.css
 
 To publish, add an `NPM_TOKEN` secret to the GitHub repo and create a release. The workflow runs the checks, builds, and publishes with provenance.
 
+## Author
+
+**Shahnad**
+
+- Portfolio: [shahnad.github.io/portfolio](https://shahnad.github.io/portfolio/)
+- GitHub: [@shahnad](https://github.com/shahnad)
+
+Issues and pull requests are welcome at [github.com/shahnad/react-horizontal-calendar](https://github.com/shahnad/react-horizontal-calendar).
+
 ## License
 
-MIT © Shahnad
+[MIT](./LICENSE) © [Shahnad](https://shahnad.github.io/portfolio/)

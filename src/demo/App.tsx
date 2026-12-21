@@ -427,7 +427,7 @@ export function MyCalendar() {
 }`}</Code>
         </Card>
 
-        <footer className="pb-6 text-center text-xs text-zinc-400">MIT © Shahnad</footer>
+        <footer className="pb-6 text-center text-xs text-zinc-400">MIT © <a className="underline" href="https://shahnad.github.io/portfolio/">Shahnad</a> · <a className="underline" href="https://github.com/shahnad">GitHub</a></footer>
       </div>
     </div>
   );

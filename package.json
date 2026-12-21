@@ -1,22 +1,48 @@
 {
   "name": "react-horizontal-calendar",
-  "version": "0.1.0",
-  "description": "A fully customizable, virtualized, infinitely scrolling horizontal date strip for React, styled with Tailwind CSS, with marked/special dates and async loading.",
-  "author": "Shahnad",
+  "version": "1.0.0",
+  "description": "Horizontal calendar / date strip for React with infinite scroll, virtualized days, marked dates & events, async loading, built-in note editor and Tailwind CSS theming. TypeScript, zero date-library dependencies.",
+  "author": {
+    "name": "Shahnad",
+    "url": "https://shahnad.github.io/portfolio/"
+  },
   "license": "MIT",
-  "type": "module",
+  "homepage": "https://github.com/shahnad/react-horizontal-calendar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahnad/react-horizontal-calendar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shahnad/react-horizontal-calendar/issues"
+  },
   "keywords": [
     "react",
+    "react-component",
     "calendar",
+    "react-calendar",
     "horizontal-calendar",
+    "horizontal-date-picker",
     "date-strip",
     "date-picker",
+    "datepicker",
+    "week-calendar",
+    "week-view",
+    "scrollable-calendar",
+    "infinite-scroll",
+    "virtualized",
+    "event-calendar",
+    "marked-dates",
+    "agenda",
+    "schedule",
     "tailwind",
     "tailwindcss",
-    "week-calendar",
-    "infinite-scroll",
-    "typescript"
+    "typescript",
+    "dark-mode",
+    "accessible",
+    "mobile",
+    "swipe"
   ],
+  "type": "module",
   "sideEffects": [
     "**/*.css"
   ],
