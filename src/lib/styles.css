@@ -1,0 +1,24 @@
+/*
+ * Compiled stylesheet shipped as `react-horizontal-calendar/style.css`.
+ * Contains only the utilities this library uses. There is no preflight/reset,
+ * so it won't restyle the rest of your app.
+ */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './';
+
+/*
+ * Dark mode: follows the OS (`prefers-color-scheme`) unless an ancestor has
+ * `.light`, and can be forced with a `.dark` ancestor (class-based dark mode).
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
